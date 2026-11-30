@@ -16,7 +16,7 @@
 The goals are:
 
 - Make it easy to download commonly used spatial layers relevant to DFO
-  in their original format (e.g. .shp, .csv, etc. For example, the EEZ,
+  in their original format (e.g. .shp, .csv). For example, the EEZ,
   national Bioregions, and other files that are currently provided
   Canada-wide on Federal data platforms.
 - Reduce the number of dependendies, and use the `terra` package for
@@ -96,7 +96,39 @@ names(nafo) = c("points","lines","lines_noedges","polygons","polygons_landclip")
 plot(nafo)
 ```
 
-<img src="man/figures/README-example-1.png" alt="" width="80%" />
+<img src="man/figures/README-nafo_example-1.png" alt="" width="80%" />
+
+<!-- These layers can be seamlessly used with the `ggplot2` package, especially with the `tidyterra` package along with it. Let's take a look at the Marine Protected Area file using these packages: -->
+
+<!-- # ```{r mpa_example, warning=FALSE} -->
+
+<!-- # library(canadeamaps) -->
+
+<!-- # library(terra) -->
+
+<!-- # library(tidyterra) -->
+
+<!-- # library(ggplot2) -->
+
+<!-- #  -->
+
+<!-- # mpas = get_mpas() -->
+
+<!-- # mpa_zones = get_mpas(outer = FALSE) -->
+
+<!-- #  -->
+
+<!-- # mpa_both = c(mpas, mpa_zones) -->
+
+<!-- # names(mpa_both) = c("Marine Protected Areas", "Marine Protected Area Zones") -->
+
+<!-- #  -->
+
+<!-- # ggplot() + -->
+
+<!-- #    -->
+
+<!-- ``` -->
 
 <details>
 
