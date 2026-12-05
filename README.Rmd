@@ -113,3 +113,36 @@ ggplot() +
 - [ ] Coastlines - future ability to add region-specific high resolution ones?
 
 </details>
+
+## Data downloads and caching
+
+The `get_*()` functions download and unpack their source datasets into
+`data_raw/<layer>/` under the **current R working directory**. Later calls reuse
+that directory instead of downloading it again. Keep your working directory
+stable when using several layers, and delete the corresponding
+`data_raw/<layer>/` directory when you want to fetch a fresh copy. The
+`data_raw/` directory is ignored by Git and should not be committed.
+
+These downloads can be large and require internet access. The functions return
+`terra` spatial objects; use `sf::st_as_sf()` if you prefer an `sf` object.
+
+## Contributing
+
+Contributions are welcome, especially additional layers from the wishlist.
+
+1. Fork the repository and create a focused branch from `main`.
+2. Install the development dependencies you need:
+
+   ```r
+   # install.packages(c("devtools", "roxygen2", "knitr", "rmarkdown"))
+   ```
+
+3. Make your change and check it locally with `devtools::load_all()` and
+   `devtools::check()`. Function documentation is generated from roxygen
+   comments in `R/`; run `devtools::document()` after changing those comments.
+4. Edit `README.Rmd`, not the generated `README.md`, and render it with
+   `devtools::build_readme()` when you change the README.
+5. Open a pull request describing the change and any dataset or spatial layer
+   used for verification. For a new download function, include the Open Data
+   URL, the shapefile layer name(s), and any filtering or reprojection logic.
+   Do not include downloaded files from `data_raw/`.
